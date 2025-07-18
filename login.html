@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Form</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* General body styling for full-page background and centering */
+        body {
+            font-family: 'Roboto', Arial, sans-serif; /* Use Roboto font, fallback to Arial */
+            margin: 0;
+            padding: 0;
+            display: flex; /* Enable Flexbox for centering content */
+            justify-content: center; /* Center horizontally */
+            align-items: center; /* Center vertically */
+            min-height: 100vh; /* Ensure body takes full viewport height */
+            background-image: url(bgIMG.jpg); /* Your background image */
+            background-size: cover; /* Make the background image cover the entire element */
+            background-position: center; /* Center the background image */
+            background-repeat: no-repeat; /* Prevent the image from repeating */
+            background-attachment: fixed; /* Keep background fixed when scrolling */
+            color: #333; /* Default text color */
+        }
+
+        /* Form container styling */
+        form {
+            width: 100%; /* Take full width up to max-width */
+            max-width: 400px; /* Maximum width of the form */
+            background-color: rgba(255, 255, 255, 0.95); /* Slightly transparent white background */
+            padding: 35px; /* Increased padding inside the form */
+            border-radius: 15px; /* More rounded corners for a modern look */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); /* Enhanced shadow for depth */
+            box-sizing: border-box; /* Include padding and border in the element's total width */
+            text-align: center; /* Center text content inside the form */
+            animation: fadeIn 0.8s ease-out; /* Add a fade-in animation */
+        }
+
+        /* Animation for fade-in effect */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Heading for the form */
+        h1 {
+            color: #2c3e50; /* Dark blue heading color */
+            margin-bottom: 30px; /* Space below the heading */
+            font-size: 2.5em; /* Larger font size for the title */
+            font-weight: 700; /* Bold font weight */
+            letter-spacing: -0.5px; /* Slightly tighter letter spacing */
+        }
+
+        /* Grouping for labels and inputs */
+        .form-group {
+            margin-bottom: 25px; /* Space between input fields */
+            text-align: left; /* Align labels to the left */
+            position: relative; /* Needed for absolute positioning of password toggle */
+        }
+
+        /* Label styling */
+        label {
+            display: block; /* Make label take full width */
+            margin-bottom: 10px; /* Space between label and input */
+            font-weight: 600; /* Semi-bold labels */
+            color: #555; /* Darker gray for labels */
+            font-size: 1em; /* Standard font size */
+        }
+
+        /* Input field styling */
+        input[type="text"],
+        input[type="password"] {
+            width: 100%; /* Full width within its parent */
+            height: 50px; /* Taller input fields */
+            padding: 12px 18px; /* Generous padding */
+            border: 1px solid #ddd; /* Light gray border */
+            border-radius: 10px; /* Rounded input corners */
+            box-sizing: border-box; /* Crucial for consistent sizing */
+            font-size: 1.1em; /* Larger font size for input text */
+            transition: border-color 0.3s ease, box-shadow 0.3s ease; /* Smooth transitions for focus effects */
+        }
+
+        /* Input field focus state */
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            border-color: #007bff; /* Blue border on focus */
+            outline: none; /* Remove default outline */
+            box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.25); /* Soft blue glow on focus */
+        }
+
+        /* Password toggle button styling */
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 60%; /* Adjust based on input height and padding */
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #888;
+            font-size: 1.1em;
+            transition: color 0.2s ease;
+        }
+
+        .password-toggle:hover {
+            color: #333;
+        }
+
+        /* Submit button styling */
+        input[type="submit"] {
+            width: 100%; /* Full width button */
+            height: 55px; /* Taller button */
+            background-color: #007bff; /* Vibrant blue background */
+            color: #fff; /* White text */
+            padding: 15px; /* Padding inside the button */
+            border: none; /* No border */
+            border-radius: 10px; /* Rounded button corners */
+            cursor: pointer; /* Pointer cursor on hover */
+            font-size: 1.2em; /* Larger font size for button text */
+            font-weight: 700; /* Bold font weight */
+            letter-spacing: 0.8px; /* Slightly wider letter spacing */
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease; /* Smooth transitions */
+            margin-top: 25px; /* Space above the button */
+        }
+
+        /* Submit button hover state */
+        input[type="submit"]:hover {
+            background-color: #0056b3; /* Darker blue on hover */
+            transform: translateY(-3px); /* Lift effect on hover */
+            box-shadow: 0 8px 20px rgba(0, 123, 255, 0.3); /* Shadow on hover */
+        }
+
+        /* Message area for feedback */
+        .message {
+            margin-bottom: 20px;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.95em;
+            text-align: center;
+            opacity: 0; /* Hidden by default */
+            transition: opacity 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+            height: 0; /* Collapse height when hidden */
+            overflow: hidden; /* Hide overflow */
+            line-height: 0; /* Collapse line height */
+        }
+
+        .message.show {
+            opacity: 1; /* Show when 'show' class is added */
+            height: auto; /* Expand height */
+            line-height: 1.5; /* Restore line height */
+            padding: 12px; /* Restore padding */
+        }
+
+        .message.error {
+            background-color: #f8d7da; /* Light red background */
+            color: #721c24; /* Dark red text */
+            border: 1px solid #f5c6cb; /* Red border */
+        }
+
+        .message.success {
+            background-color: #d4edda; /* Light green background */
+            color: #155724; /* Dark green text */
+            border: 1px solid #c3e6cb; /* Green border */
+        }
+
+        /* Output display area after login */
+        #outputDisplay {
+            width: 100%;
+            max-width: 400px;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-top: 30px;
+            text-align: left;
+            display: none; /* Hidden by default */
+            animation: fadeIn 0.8s ease-out;
+            box-sizing: border-box;
+        }
+
+        #outputDisplay h2 {
+            color: #2c3e50;
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            text-align: center;
+        }
+
+        #outputDisplay p {
+            font-size: 1.1em;
+            color: #444;
+            margin-bottom: 10px;
+        }
+
+        #outputDisplay strong {
+            color: #007bff;
+        }
+
+
+        /* Responsive adjustments for smaller screens */
+        @media (max-width: 500px) {
+            form, #outputDisplay {
+                margin: 20px; /* Reduce margin on smaller screens */
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            input[type="text"],
+            input[type="password"],
+            input[type="submit"] {
+                height: 45px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <form id="loginForm" action="/login" method="post">
+        <h1>Login</h1>
+        
+        <div id="loginMessage" class="message"></div> 
+        
+        <div class="form-group">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required autocomplete="username">
+        </div>
+        
+        <div class="form-group">
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required autocomplete="current-password">
+            <span class="password-toggle" id="togglePassword">
+                <i class="fas fa-eye"></i>
+            </span>
+        </div>
+        
+        <input type="submit" value="Login">
+    </form>
+
+    <div id="outputDisplay" style="display: none;">
+        <h2>Login Details</h2>
+        <p><strong>Username:</strong> <span id="displayUsername"></span></p>
+        <p><strong>Password:</strong> <span id="displayPassword"></span></p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
